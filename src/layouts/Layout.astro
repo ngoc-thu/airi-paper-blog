@@ -34,6 +34,7 @@ const rssHref = getRelativeLocaleUrl(
 <html
   dir={site.dir ?? "ltr"}
   lang={Astro.currentLocale ?? site.lang}
+  data-theme="clay"
   class="overflow-y-scroll scroll-smooth"
 >
   <head>
@@ -82,7 +83,7 @@ const rssHref = getRelativeLocaleUrl(
     />
 
     <!-- Filled at runtime by theme.ts to match the current background colour -->
-    <meta name="theme-color" content="" />
+    <meta name="theme-color" content="#f3e8f8" />
 
     <!-- Extra head content injected by child layouts (e.g. JSON-LD, article meta) -->
     <slot name="head" />
@@ -102,8 +103,8 @@ const rssHref = getRelativeLocaleUrl(
     -->
     <script is:inline>
       (function () {
-        const stored = localStorage.getItem("theme");
-        const validThemes = ["light", "dark", "clay", "purple"];
+        const stored = localStorage.getItem("ti-paper-theme");
+        const validThemes = ["clay", "dark", "light", "purple"];
         const theme = (stored && validThemes.includes(stored)) ? stored : "clay";
         document.firstElementChild?.setAttribute("data-theme", theme);
         window.__theme = { value: theme };

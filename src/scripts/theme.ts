@@ -1,5 +1,5 @@
-const THEME_KEY = "theme";
-export const THEMES = ["light", "dark", "clay", "purple"] as const;
+const THEME_KEY = "ti-paper-theme";
+export const THEMES = ["clay", "dark", "light", "purple"] as const;
 export type Theme = (typeof THEMES)[number];
 
 const THEME_ICONS: Record<Theme, string> = {
@@ -129,13 +129,15 @@ setup();
 // Re-run after View Transitions navigation.
 document.addEventListener("astro:after-swap", setup);
 
-// Carry theme-color across View Transitions
+// Carry active theme and theme-color across View Transitions
 document.addEventListener("astro:before-swap", event => {
+  const newDocument = (event as { newDocument: Document }).newDocument;
+  newDocument.documentElement.setAttribute("data-theme", themeValue);
   const color = document
     .querySelector("meta[name='theme-color']")
     ?.getAttribute("content");
   if (color) {
-    (event as { newDocument: Document }).newDocument
+    newDocument
       .querySelector("meta[name='theme-color']")
       ?.setAttribute("content", color);
   }
