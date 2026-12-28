@@ -2,11 +2,11 @@ import { defineAstroPaperConfig } from "./src/types/config";
 
 export default defineAstroPaperConfig({
   site: {
-    url: "https://airi-paper-blog-ten.vercel.app/",
+    url: "https://blog.ngoctien.me/",
     title: "Ti Paper",
     description: "A minimal, responsive and SEO-friendly blog workspace.",
     author: "Ti Paper",
-    profile: "https://airi-paper-blog-ten.vercel.app/",
+    profile: "https://blog.ngoctien.me/",
     ogImage: "default-og.jpg",
     lang: "en",
     timezone: "Asia/Bangkok",
